@@ -1,8 +1,10 @@
 # GPT娘键鼠桌宠
 
+作者　[子辰姓江 · B 站 UID 175593303](https://space.bilibili.com/175593303)
+
 ![小龙的六个动作。上排依次为键鼠、双手打字、摸头，下排为托腮、喝水、趴睡](docs/动作一览.png)
 
-**1.4.4 · Windows x64 · 本地运行 · 源码公开，仅限非商业使用** · [下载与使用](#下载与使用)
+**1.4.4 · Windows x64 · 本地运行 · 源码公开，仅限非商业使用** · [下载 Windows 版](https://github.com/jiangchen12330-jpg/GPT-Keyboard-Pet/releases/tag/v1.4.4) · [使用说明](#下载与使用)
 
 ## 碎碎念
 
@@ -87,6 +89,6 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1 -Test
 
 ## 出处与使用范围
 
-本作是基于 [T7moris / GPT-Niang](https://github.com/T7moris/GPT-Niang) 角色画稿的非官方二次创作。半身图取自上游 v1.3.5。角色及参考设计的权利归相应权利人。
+本作是基于 [T7moris / GPT-Niang](https://github.com/T7moris/GPT-Niang) 角色画稿的非官方二次创作。半身图取自上游 v1.3.5。感谢插件作者 [T7moris](https://space.bilibili.com/642488914) 同意本项目使用这张画稿。角色及参考设计的权利归相应权利人。
 
-整个项目包括源码、程序、插画、图标与演示素材均禁止商用。可在相应授权范围内免费学习、修改和非商业分享。分享须保留 [非商业使用许可](LICENSE)、[素材说明](docs/素材说明.txt) 和 [上游角色声明](assets/CHARACTER-NOTICE.txt)。独立应用使用上游画稿的范围须另行核实。
+整个项目包括源码、程序、插画、图标与演示素材均禁止商用。可在相应授权范围内免费学习、修改和非商业分享。分享须保留 [非商业使用许可](LICENSE)、[素材说明](docs/素材说明.txt) 和 [上游角色声明](assets/CHARACTER-NOTICE.txt)。如需将画稿用于其他独立项目，请另行确认授权范围。
