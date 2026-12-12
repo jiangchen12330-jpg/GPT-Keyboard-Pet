@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: 'self'; media-src file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT娘键鼠桌宠 1.4.4 · 操作指南</title>
+<style>
+:root{--ink:#332848;--dim:#665e77;--accent:#68449b;--line:#e4deed;--paper:#fff;--lilac:#f1ebfc}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9fd;color:var(--ink);font:16px/1.77 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(940px,92vw);margin:auto;padding-bottom:32px}
+a{color:var(--accent);text-underline-offset:4px}
+header,nav,.bar,.counter{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header,.bar{justify-content:space-between}
+header{padding:20px 0;font-size:14px}
+header strong{letter-spacing:.08em}
+nav a{text-decoration:none}
+a:hover{text-decoration:underline}
+section,aside{margin:18px 0;border:1px solid var(--line);border-radius:21px;background:var(--paper);padding:clamp(17px,3vw,32px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,29%);gap:20px;align-items:center;background:linear-gradient(125deg,#f0e8ff,#f5f3fc 76%);margin-top:0}
+h1,h2,p,ol,figure{margin:0}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.35;margin:5px 0 14px}
+h2{font-size:22px;line-height:1.55}
+p+p{margin-top:8px}
+ol{padding-left:1.5em}
+li{padding:2px 0}
+.kicker{font-weight:bold;font-size:13px;color:var(--accent);letter-spacing:.1em}
+figure{text-align:center}
+img{display:block;width:100%;border-radius:16px}
+.hero figure{min-width:0}
+.hero .note{margin-bottom:0}
+.hero .opt{padding:10px 14px;background:rgba(255,255,255,.65);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;margin-bottom:10px;font-size:15px}
+.hero .opt strong{color:var(--accent)}
+#privacy{scroll-margin-top:14px}
+#privacy p{line-height:1.7}
+.hero figure video{width:100%;height:auto;aspect-ratio:1;display:block;background:#f1ebfc;border-radius:16px}
+.hero figure video[hidden],#preview-button[hidden]{display:none}
+#preview-button{width:100%;padding:0 0 8px;font-weight:bold;border-radius:16px;overflow:hidden}
+#preview-button img{margin-bottom:6px;border-radius:0}
+figcaption,.note,footer,.counter{font-size:14px;color:var(--dim)}
+figcaption{margin-top:5px}figcaption a{white-space:nowrap}
+.hint{margin:16px 0 0;padding:12px 15px;border-radius:12px;background:#faf5e9;color:#58442e}
+.note{margin:8px 0 14px}
+.rows{list-style:none;padding:0;counter-reset:step}
+.rows li{border-top:1px solid var(--line);padding:0;counter-increment:step}
+.rows label{display:grid;grid-template-columns:32px minmax(0,1fr) 26px;gap:12px;align-items:start;padding:16px 0;cursor:pointer}
+.rows label:before{content:counter(step,decimal-leading-zero);font:bold 14px/32px system-ui;color:var(--accent);text-align:center;background:var(--lilac);border-radius:11px}
+.rows strong{font-size:17px}
+.rows span span{display:block;color:var(--dim);margin-top:3px}
+.rows em{font-style:normal;font-weight:600;color:var(--accent);margin-right:7px}
+input{width:21px;height:21px;accent-color:var(--accent);margin:4px 0;cursor:pointer}
+.rows label:has(input:checked):before{content:"✓";background:#def2ea;color:#1a624b}
+button{color:var(--accent);background:white;border:1px solid #bcaace;border-radius:10px;font:inherit;padding:3px 12px;cursor:pointer}
+button:hover,summary:hover{background:#f8f5ff}
+details{border-top:1px solid var(--line)}
+summary{font-weight:bold;color:var(--accent);padding:13px 3px;cursor:pointer}
+details p{margin-bottom:14px}
+details figure{max-width:650px;margin:0 auto 15px}
+dl{margin-bottom:0}
+dt{font-weight:bold;color:var(--accent)}
+dd{margin:2px 0 13px}
+dd:last-child{margin-bottom:0}
+code{overflow-wrap:anywhere}
+kbd{display:inline-block;background:white;color:#4f3278;font:600 .93em/1.5 system-ui;border:1px solid #c7b7dc;border-bottom-width:2px;border-radius:6px;padding:0 .42em;white-space:nowrap}
+textarea,.sample{box-sizing:border-box;display:block;width:100%;color:var(--ink);font:18px/1.7 "Microsoft YaHei",sans-serif;letter-spacing:.04em;border:1px solid #ae98c9;border-radius:12px;padding:14px;background:#fdfbff}
+textarea{resize:vertical;min-height:95px;margin:9px 0}
+textarea:focus{outline:3px solid #cbb5ec;outline-offset:2px}
+.sample{padding:28px 16px;text-align:center;cursor:text;user-select:text}
+.sample::selection,textarea::selection{background:#5f3a98;color:white}
+#try h3{font-size:17px;margin:22px 0 7px}
+footer{text-align:center}
+@media(max-width:620px){.hero{grid-template-columns:1fr;gap:8px}.hero figure{width:min(210px,80%);margin:auto}.rows label{gap:8px;grid-template-columns:28px minmax(0,1fr) 23px}nav{gap:14px}.bar{gap:6px}}
+@media print{header nav,.counter,footer a,figcaption{display:none}main{width:auto}body{font-size:11pt;background:white}section,aside{padding:12px;border:0}li,details,dt{break-inside:avoid}details:not([open])>*{display:block}details figure{display:none}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><strong>GPT娘键鼠桌宠　·　1.4.4</strong><nav aria-label="操作指南目录"><a href="#pat">摸头与拖动</a><a href="#try">试打与穿透</a><a href="#idle">闲置动作</a><a href="#test">逐项检查</a><a href="#daily">日常设置</a><a href="#help">遇到问题</a><a href="#privacy">输入与隐私</a></nav></header>
+<section class="hero">
+<div>
+<p class="kicker">首次使用　/　Windows x64</p>
+<h1>先看她捧着杯子歪一下头</h1>
+<p class="opt">默认开启键鼠联动。你在其他窗口打字时，她也会跟着敲键。想停下来，<strong>右键小龙 → 暂停键鼠联动</strong>。<a href="#privacy">她能收到哪些输入？</a></p>
+<ol>
+<li>解压整个文件夹，双击「GPT娘键鼠桌宠.exe」。第一次打开时，她会坐在主屏右下角。</li>
+<li>右键点她的头发，选 <strong>动作预览 → 喝水时摸头</strong>。看她停下喝水，双手捧着杯子，疑惑地歪头。</li>
+<li>想亲手试，趁她还捧着杯子，左键轻点一侧刘海。她会朝你点的那边看。再试另一侧，看看她怎么转头。</li>
+</ol>
+<p class="hint"><strong>想看她困得睁不开眼？</strong> 选「睡着时摸头」。轻点刘海，靠近手的那只眼睛会悄悄睁开。要是点到了背后的窗口，先<a href="#pass">关闭鼠标穿透</a>。</p>
+<p class="note">「动作预览 → 九种动作连播」约 54 秒。三段摸头情境各 8 秒，其余六段各 5 秒。随时可选「结束预览」。右键小龙或任务栏时钟旁的小龙图标，选「操作指南」就能回到这页。</p>
+</div>
+<figure>
+<button id="preview-button" type="button" hidden aria-label="播放九种桌宠动作预览">
+<img src="动作一览.png" alt="" width="1200" height="800" style="height:auto">
+播放动作预览
+</button>
+<video id="demo" hidden preload="none" controls playsinline tabindex="0" aria-label="九种桌宠动作预览"></video>
+<noscript><a href="动作预览.mp4">打开动作预览视频</a></noscript>
+<p id="preview-error" hidden role="status">视频暂时无法播放。可以看下方的静态图，或右键小龙选「动作预览」。</p>
+<figcaption><a href="动作一览.png">静态对照图</a>　·　<a href="#try">试打几个字</a><br><a href="#glance">停笔抬眼怎么看？</a></figcaption>
+</figure>
+</section>
+<div class="hint" id="pass"><strong>想点她背后的内容？</strong> 用一只手就能切换鼠标穿透。<p><strong>左手按键盘</strong>　默认是 <kbd>Alt + `</kbd>。按住左 Alt，轻按一下反引号键，再松开 Alt。标准键盘上它在 Tab 正上方、数字 1 左边，常和 ~ 印在一起。不用按 Shift。</p><p><strong>右手用鼠标</strong>　把指针移到任务栏时钟旁的小龙图标上，像按按钮一样把滚轮向下压一下，无需滚动。这个动作叫中键单击。图标可能藏在向上的小箭头里。</p><p>看到「穿透开启」就能点她身后的窗口。用任意一种方式再切一次，看到「穿透关闭」就能摸头。穿透时请右键托盘图标调设置。双击托盘图标或再次打开程序，都能显示小龙并关闭穿透。隐藏后，中键单击托盘图标也能让她回来并关闭穿透。换屏后可右键托盘选「找回到主屏右下角」。</p></div>
+<section id="pat"><h2>用左键摸摸她，或把她挪到手边</h2>
+<p>确认「穿透关闭」，把指针放在她两只眼睛上方的前额或刘海。预览「托腮发呆」「趴桌睡觉」「睡着时摸头」「捧杯喝水」或「喝水时摸头」时，可以直接点刘海接手。她会保持眼前的姿势回应你。</p>
+<dl>
+<dt>轻点和连点</dt><dd>先轻点画面左侧的刘海，松手观察她朝接触处的反应。等表情恢复，再试画面右侧的头发。想连摸，在约半秒内再轻点一下，再轻点第三下，留意飘出的小爱心。</dd>
+<dt>用小手抚摸</dt><dd>在前额或刘海按住左键，停约半秒。看见指尖朝左上的 Q 版小手后，再沿刘海轻轻滑动，松开就结束。</dd>
+<dt>挪动整只桌宠</dt><dd>按住就立即往目标位置拖。也可以抓住她的身体或她面前的小桌面，拖好再松手。</dd>
+</dl><p>打字时试摸她，手上还会继续跟打。她托腮时也可以摸。喝水时轻点一侧刘海，她会停下来，捧着杯子歪一下头。等她睡着，轻点左侧或右侧头发，看靠近手的那只眼睛轻轻睁开。</p>
+</section>
+<section id="try">
+<p class="kicker">在这页直接试</p>
+<h2>敲几个字，再隔着小龙选中文字</h2>
+<p class="note">先等「动作预览」结束，打开键鼠联动。为了看清动作，可以暂时勾选「保持置顶」，把小龙拖到旁边。</p>
+<h3><label for="pad">① 点进框里，慢慢敲几下</label></h3>
+<p>先右键确认「动作模式 → 自动切换」已勾选。这是默认模式。点回框里打字，她会用双手轮流敲，指尖下的键帽会下沉、亮起、回弹。打字节奏跟着你，落点由动画安排。</p><p>再把鼠标横移一段，或单击、滚一下滚轮，她就会腾出一只手握鼠标。短暂的小幅抖动可能不会切换。想固定姿势，在「动作模式」里选「键盘和鼠标」或「双手交替打字」即可。</p>
+<textarea id="pad" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="试着打一句「小龙，喝口水吧」，或随便敲几个字母。"></textarea>
+<div class="bar"><small>本页不保存、不发送试打内容。随手打几个普通字就好。</small><button type="button" id="erase" hidden>清空试打内容</button></div>
+<p>想实测边打字边摸头，把指针先放在她的刘海上。用一只手继续在试打框敲字，另一只手用鼠标轻点刘海，观察敲键动作是否持续。</p>
+<h3>② 抓住她的小桌面，拖到下面这行字上</h3>
+<p>松手后按默认快捷键 <kbd>Alt + `</kbd>，或中键单击托盘小龙，确认看到「穿透开启」。把鼠标移到她身上，看看指针附近是否慢慢变淡。按住左键，隔着她拖选「星星和月亮」。选中的字会变色，移开指针后她会恢复原来的透明度。</p>
+<p class="sample">小龙梦见了星星和月亮</p>
+<p>再按一次快捷键，或中键单击托盘小龙。看到「穿透关闭」后左键轻点她的前额。她有回应，就切回来了。若快捷键被占用，右键托盘小龙，打开「穿透快捷键」看当前设置，或直接用菜单里的鼠标穿透开关。</p>
+</section>
+<section id="glance">
+<p class="kicker">停笔抬眼</p>
+<h2>你停笔时，她偶尔会抬眼看你</h2>
+<p>右键小龙，选 <strong>动作预览 → 停笔抬眼</strong>，就能单独看这段约 6 秒的动作。可以反复看。九种动作连播和离线视频里都没有这段。开启键鼠联动后，敲一下键就能退出这段预览，她会接着跟打。</p>
+<p>平时用「自动切换」或「双手交替打字」，写完一句话，稍微停一停。她偶尔会抬眼看你约 1.2 秒。你一接着打字，她就继续敲。</p>
+<details><summary>什么时候会抬眼？怎样关掉这个动作？</summary>
+<p>连续打字至少 5 秒、敲满 12 下，停约 1.6 秒后，她有约三分之一的机会抬眼。两次敲键之间隔了超过 1.2 秒，就从下一次敲键重新算一段。每段只有一次机会。连续运行时，两次自然抬眼至少相隔 5 分钟。手动预览不影响这个间隔。</p>
+<p>摸头、明显移动鼠标、打开菜单、暂停联动、隐藏、开启穿透、显示休息提示或预览动作时，都不会自然触发。</p>
+<p>右键打开「动作模式」，取消勾选「停笔时偶尔抬眼」即可关闭。这个选项默认开启，下次启动会沿用你的选择。</p>
+</details>
+</section>
+<section id="idle">
+<p class="kicker">离开键盘一分钟</p>
+<h2>看她托腮、喝水，再趴下睡觉</h2>
+<p>三种动作模式都可以触发。先确认右键菜单的「闲时发呆和喝水」「闲下来会打盹」都已勾选。结束预览，保持小龙可见、键鼠联动开启。关上菜单，从最后一次操作开始算。她托腮、喝水或趴睡时，可以放心移近指针。要让她继续工作，在别处单击、滚动或敲键就好。</p>
+<dl>
+<dt>约 12 秒　托腮发呆</dt><dd>她收起键盘和鼠标，托着脸等你。这时可以移近指针摸头，她会保持托腮。</dd>
+<dt>约 30 秒　捧杯喝水</dt><dd>她捧起杯子喝约 6 秒，再放下杯子继续发呆。趁杯子还在嘴边，轻点画面左侧或右侧的刘海。她会停下喝水，双手仍捧着杯子，疑惑地歪头。</dd>
+<dt>约 55 秒　趴桌睡觉</dt><dd>她趴下闭眼，一串 Z 慢慢往上飘。这时仅移动指针，她会继续趴睡。靠近后轻点额头，她会轻轻睁开靠近手的那只眼睛。要叫醒她，在本页空白处单击、滚动鼠标或敲一个键。</dd>
+</dl>
+<p class="hint">两个开关可以分开用。想让她一直醒着，就关「闲下来会打盹」，她会继续发呆，偶尔喝水。只想看她睡觉，就关「闲时发呆和喝水」，保留打盹。都关掉就不触发这三种闲置动作。</p>
+</section>
+<section id="test">
+<div class="bar"><h2>亲手试一遍</h2><div class="counter" hidden id="counter" style="display:none"><span id="count" aria-live="polite"></span><button type="button" id="clear">清空勾选</button></div></div>
+<p class="note">喝水和趴睡的单项预览可以直接点刘海接手。要检查跟打、鼠标跟随等普通键鼠动作，先等自动演示播完或选「结束预览」。右键菜单如果显示「恢复键鼠联动」或「重试键鼠联动」，先点一下。每试完一项可以打个勾，刷新后重新开始。</p>
+<ol class="rows">
+<li><label><span><strong>摸头，再连摸两下</strong><span>先把穿透关闭，轻点前额或刘海，约半秒内再点，接着点第三下。然后按住约半秒，等 Q 版小手出现再轻轻滑动。</span><span><em>看这里</em>第三下有小爱心。用小手抚摸时松开就会结束。需要搬动她时，按下就立即拖，或抓住身体和小桌面拖。</span></span><input type="checkbox" autocomplete="off" aria-label="已试摸头"></label></li>
+<li><label><span><strong>试单手打字和鼠标跟随</strong><span>右键选「动作模式 → 键盘和鼠标」。点进上面的试打框或记事本，慢慢打几个字，再把鼠标从屏幕左边移到右边。</span><span><em>看这里</em>指尖下的键帽下沉、亮起、回弹。另一只手挪鼠标，头也会轻轻偏转。</span></span><input type="checkbox" autocomplete="off" aria-label="已试打字和鼠标跟随"></label></li>
+<li><label><span><strong>试左右键和滚轮</strong><span>把指针放到这段文字上，分别单击左键、右键，按 Esc 收起浏览器菜单，再上下滚动。直接右键点小龙会打开她自己的菜单。</span><span><em>看这里</em>点击时手边闪出小星星，左右键对应两侧。滚动时有朝上或朝下的短箭头。看不清可以先把她调到 400 像素。</span></span><input type="checkbox" autocomplete="off" aria-label="已试点击和滚轮"></label></li>
+<li><label><span><strong>换成双手打字</strong><span>右键选「动作模式 → 双手交替打字」。点回试打框或记事本，连续敲几下。</span><span><em>看这里</em>两只手轮流落下。要一直用这个动作，就让它保持勾选。想让她握鼠标，选「键盘和鼠标」。试完想让她自己换手，记得选回「自动切换」。</span></span><input type="checkbox" autocomplete="off" aria-label="已试双手交替打字"></label></li>
+<li><label><span><strong>看她发呆、喝水、睡觉，再叫醒她</strong><span>勾选「闲时发呆和喝水」和「闲下来会打盹」。关掉菜单，把鼠标放好，等她进入想试的姿势，再把指针移到刘海。电脑保持亮屏。</span><span><em>看这里</em>约 12 秒托腮，约 30 秒捧杯。她喝水时轻点一侧刘海，看她停住杯子、疑惑地歪头。约 55 秒趴下冒 Z 后，轻点另一侧头发，看她轻轻睁开那侧的眼睛。最后在本页空白处单击、滚动或敲键叫醒她。想立即亲手试，可选「动作预览 → 喝水时摸头」或「睡着时摸头」，在演示中轻点她的刘海。</span></span><input type="checkbox" autocomplete="off" aria-label="已试闲置动作与唤醒"></label></li>
+<li><label><span><strong>试一次 1 分钟提醒</strong><span>如果已有提醒，可以跳过这项。否则右键选「休息提醒 → 自定分钟数…」，填 1，点「开始」。保持小龙显示，别退出。</span><span><em>看这里</em>小桌子下方的金线会逐渐变短。到点时，休息提示会显示约 20 秒，Windows 也会收到通知。右键托盘小龙，选「收起本次提醒」即可提前收起。</span></span><input type="checkbox" autocomplete="off" aria-label="已试休息提醒"></label></li>
+<li><label><span><strong>试拖动、穿透和找回</strong><span>把她拖到试打区的示例句上，按默认快捷键 <kbd>Alt + `</kbd>，或中键单击托盘小龙。隔着她选中文字，再移开鼠标。</span><span><em>看这里</em>指针靠近时画面变淡，移开后恢复。用同一方式关闭穿透，就能重新摸头和拖动。</span></span><input type="checkbox" autocomplete="off" aria-label="已试拖动、穿透和找回"></label></li>
+</ol>
+<p><a href="#try">回到试打和选字区</a></p>
+<details><summary>展开六种动作的静态对照图</summary><figure><img loading="lazy" src="动作一览.png" alt="上排依次为键盘和鼠标、双手打字、摸头，下排依次为发呆、喝水、趴睡"><figcaption>上排是键盘和鼠标、双手打字、摸头。下排是托腮发呆、捧杯喝水、趴桌睡觉。</figcaption></figure></details>
+</section>
+<section id="daily"><h2>平时怎么用</h2>
+<dl>
+<dt>想换穿透快捷键</dt><dd>右键「穿透快捷键」，可选默认的 <kbd>Alt + `</kbd>、<kbd>Ctrl + Alt + Q</kbd>、<kbd>Ctrl + Alt + F8</kbd>、<kbd>Ctrl + Alt + F9</kbd> 或 <kbd>Ctrl + Alt + F10</kbd>。小龙显示时，这组快捷键在其他窗口也能用。遇到占用提示就换一组，再打开菜单确认哪组生效。关闭键盘快捷键后，仍可中键单击托盘小龙，或用托盘右键菜单切换穿透。</dd>
+<dt>想给屏幕腾点地方</dt><dd>右键「大小与透明度」，可选 144 至 480 像素共六档。不透明度越低，她越淡。取消「保持置顶」，其他窗口就能盖住她。</dd>
+<dt>想安静一会儿</dt><dd>「暂停键鼠联动」会停掉跟打、鼠标跟随和自动闲置动作。她仍会轻轻呼吸，选「恢复键鼠联动」就能继续跟打。「先藏起来」会收起小龙并释放穿透快捷键。右键托盘图标选「显示桌宠」，或中键单击图标，就能让她回来并关闭穿透。</dd>
+<dt>想专心 25 分钟</dt><dd>「休息提醒」可选 5、25、45、60 分钟，也能自定 1 至 1440 分钟。到点时间跨过午夜会标注「明天」。一次保留一个提醒，换时间会先请你确认。要取消计时，选「提醒设在… → 取消这次提醒」。暂停和隐藏时仍会计时，退出程序会取消计时。</dd>
+<dt>到点后怎么收起提示</dt><dd>提醒会保留她当时的姿势，也不会打断摸头。穿透关闭时，轻点小桌面就能收起提示。<strong>穿透开启时，点击会落在背后的窗口。</strong>这时请右键托盘小龙，选「收起本次提醒」。</dd>
+<dt>今天先收工</dt><dd>选「退出桌宠」。下次双击程序再开。位置、大小、透明度、动作模式、置顶、暂停和闲置偏好会保留。隐藏和穿透会在重启后解除。</dd>
+</dl></section>
+<section id="help"><h2>遇到问题</h2><p class="note">点开符合你情况的一项。</p>
+<details><summary>按快捷键没有反应，右键也点不到她</summary><p>右键托盘小龙，打开「穿透快捷键」确认当前按键。使用默认组合时，按住左 Alt 再轻按 Tab 上方的反引号键，不加 Shift。键盘布局不同或按键被占用时，可以改用 Ctrl + Alt + Q，或直接中键单击托盘小龙。想立刻恢复摸头，双击托盘小龙或再打开一次程序即可。</p></details>
+<details><summary>想摸头却拖动了整只小龙</summary><p>把指针放在前额或刘海，轻点后直接松开。想持续摸，就先原地按住约半秒，看到小手后再滑动。刚按下就滑动会搬动桌宠。看到「穿透开启」时，先用快捷键或托盘中键关闭穿透。</p></details>
+<details><summary>动作预览正常，打字却没反应</summary><p>等预览结束，在「动作模式」选好常用姿势，再点回记事本打字。右键若有「恢复键鼠联动」或「重试键鼠联动」，点它。仍无反应时，先暂停再恢复。若要退出重开，先记下尚未到点的提醒。</p></details>
+<details><summary>为什么打字后还握着鼠标，或者移动鼠标后还在双手打字</summary><p>先结束预览，右键确认「动作模式 → 自动切换」已勾选。固定模式会保留指定的用手方式。自动模式下，先在她工作时把指针从刘海移开一段，或滚动一下，再点回试打框打字，就能看到两次切换。</p></details>
+<details><summary>等了一会儿，怎么还没睡着</summary><p>确认「闲下来会打盹」已勾选，键鼠联动开启，桌宠可见。想同时看发呆和喝水，再勾选「闲时发呆和喝水」。把这页放好后，让键盘、鼠标和触控板安静约一分钟。睡着后可以移近指针看 Z 或轻摸前额。敲键、滚动或在本页空白处单击会叫醒她。</p></details>
+<details><summary>没看到提醒</summary><p>右键看看菜单是否还显示「提醒设在…」。到点时，桌宠上的提示只留约 20 秒。隐藏时请留意系统通知，Windows 勿扰或通知权限可能让横幅不显示。下次可先保持桌宠可见，试 1 分钟。</p></details>
+<details><summary>如何恢复初始设置</summary><p>退出桌宠后，按 Win + R，输入 <code>%LOCALAPPDATA%\DragonKeyPet</code> 并回车。把 <code>settings.txt</code> 移到别处留作备份，再打开桌宠。要找回旧设置，退出后把备份放回原处。</p></details>
+
+</section>
+<section id="privacy">
+<h2>她能收到哪些输入？</h2>
+<p>默认开启键鼠联动。即使你在其他窗口操作，Windows 也会通过原始输入接口（Raw Input）把完整的键盘或鼠标数据包交给桌宠。</p>
+<p>跟打动画只看键盘的按下标记。她不识别具体键名，也不解析输入文字。手指落点由动画安排。判断停笔只在本机内存中短时计时、计数。鼠标动画使用按钮信号、滚轮方向和屏幕上的指针坐标。</p>
+<p><strong>桌宠不记录键鼠历史，也不联网。</strong>位置、大小、透明度等偏好保存在本机的 <code>%LOCALAPPDATA%\DragonKeyPet\settings.txt</code>。试打框的文字可随时清空，本页不保存或发送这些文字。</p>
+<p>右键选「暂停键鼠联动」或「先藏起来」，桌宠会停止接收原始输入。暂停时仍可摸头、拖动，穿透时仍会根据指针位置淡化。需要时可以在「穿透快捷键」中关闭全局快捷键，隐藏小龙也会释放它。</p>
+</section>
+<footer>仅限非商业使用　·　<a href="使用说明.txt">打开纯文字版</a>　·　<a href="素材说明.txt">角色素材与非商用范围</a>　·　<a href="#top">回到开头</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),boxes=Array.from(document.querySelectorAll('.rows input'));
+el('erase').hidden=false;el('erase').onclick=()=>{el('pad').value='';el('pad').focus()};
+window.addEventListener('pagehide',()=>{el('pad').value=''});
+const count=()=>el('count').textContent='已试 '+boxes.filter(x=>x.checked).length+' / '+boxes.length;
+boxes.forEach(x=>x.addEventListener('change',count));
+el('counter').hidden=false;el('counter').style.display='flex';count();
+el('clear').onclick=()=>{boxes.forEach(x=>x.checked=false);count()};
+const video=el('demo'),previewButton=el('preview-button'),previewError=el('preview-error');
+previewButton.hidden=false;
+function showPreviewError(){
+  video.hidden=true;
+  previewButton.hidden=false;
+  previewError.hidden=false;
+}
+video.addEventListener('error',showPreviewError);
+previewButton.addEventListener('click',async()=>{
+  previewError.hidden=true;
+  previewButton.hidden=true;
+  video.hidden=false;
+  video.src='动作预览.mp4';
+  try{await video.play();video.focus({preventScroll:true});}
+  catch(error){if(error.name!=='AbortError')showPreviewError();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
+if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting&&!video.paused)video.pause();
+  }).observe(video.closest('figure'));
+}
+</script>
+</body>
+</html>

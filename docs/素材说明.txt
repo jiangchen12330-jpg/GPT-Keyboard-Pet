@@ -1,0 +1,23 @@
+GPT娘键鼠桌宠 · 角色出处与使用范围
+
+角色出处
+本项目是非官方的桌面互动二次创作。白发龙娘的半身图直接取自
+T7moris / GPT-Niang 的 v1.3.5 版本，在本项目中改名为 bust.png。
+项目主页  https://github.com/T7moris/GPT-Niang
+原始文件  https://github.com/T7moris/GPT-Niang/blob/v1.3.5/gpt-niang-usage/assets/gpt-dragon-niang-bust.png
+原始声明  https://github.com/T7moris/GPT-Niang/blob/v1.3.5/gpt-niang-usage/assets/CHARACTER-NOTICE.txt
+生成说明  https://github.com/T7moris/GPT-Niang/blob/v1.3.5/gpt-niang-usage/assets/生成说明.md
+
+制作方式
+上游半身图由 ImageGen 参照角色形象生成。键鼠配件、手部、托腮、捧杯、趴睡
+及表情局部围绕同一形象补画和分层。喝水和趴睡的表情图集由制作脚本合成。
+应用图标、动作一览和视频来自这些画稿与程序动画。
+本项目未使用上游的语录库。原声明中提到的 MIT 是上游项目的代码许可。
+
+使用范围
+本项目不对原角色、参考图、第三方设计或商标主张专有权，相关权利归各自权利人。
+整个桌宠项目仅供非商业用途，包括程序、源码、插画、图标与演示材料。
+请勿出售、投放广告、制作商业周边或将角色图作为独立素材包分发。
+非商业修改和分享也须遵守随附的 LICENSE 和 CHARACTER-NOTICE.txt。
+上游声明允许图片伴随原项目及其非商业副本展示和分发，未明确说明独立衍生应用。
+本说明不扩大上游授权。涉及该形象的再发布请先确认相应权限，并保留来源与声明。
